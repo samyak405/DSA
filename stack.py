@@ -1,58 +1,41 @@
-
-class Node:
-    def __init__(self, data):
-        self.data = data
-        self.next = None
-
-
 class Stack:
     def __init__(self):
-        self.top = None
+        self.stack = []
 
-    def is_empty(self):
-        return self.top is None
-
-    def push(self, new_node):
-        new_node.next = self.top
-        self.top = new_node
+    def push(self, ticket_id):
+        self.stack.append(ticket_id)
+        print("Booked ticket ", ticket_id)
 
     def pop(self):
-        if self.is_empty():
-            print("Stack is empty")
+        if len(self.stack)==0:
+            print("No Tickets")
         else:
-            temp = self.top
-            print("Popped element:", temp.data)
-            self.top = self.top.next
+            removed=self.stack.pop()
+            print ("Cancelled ticket ID",removed)
 
-    def print_stack(self, temp):
-        while temp:
-            print(temp.data)
-            temp = temp.next
+    def display(self):
+        if len(self.stack)== 0:
+            print("No tickets to display")
+        else:
+            print("Ticket ID's :", self.stack)
 
-    def reverse_stack(self, st1):
-        temp = self.top
-        while temp:
-            st1.push(Node(temp.data))
-            temp = temp.next
+    def search(self,key):
+        if key in self.stack:
+            print("Ticket found",key)
+        else:
+            print("No Ticket")
 
+    def count(self):
+        print("Total tickets booked:", len(self.stack))
 
-st = Stack()
-st1 = Stack()
+s= Stack()
+tickets = [1,2,3,4,5,6,7]
+for ticket in tickets:
+    s.push(ticket)
 
-st.push(Node(1))
-st.push(Node(2))
-st.push(Node(3))
-st.push(Node(4))
+s.display()
+s.search(4)
+s.pop()
+s.display()
 
-print("Stack elements:")
-st.print_stack(st.top)
-
-st.pop()
-
-print("Stack after pop:")
-st.print_stack(st.top)
-
-st.reverse_stack(st1)
-
-print("Stack after reverse:")
-st1.print_stack(st1.top)
+s.count()

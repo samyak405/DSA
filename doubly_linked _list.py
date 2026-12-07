@@ -135,7 +135,7 @@ class DoublyLinkedList:
         return count
 
 
-# ---------- Testing ----------
+
 dll = DoublyLinkedList()
 dll.append(Node(10))
 dll.append(Node(20))
@@ -150,7 +150,7 @@ dll.insert(5, 100)
 dll.traverse()              # 10->20->30->40->100
 
 dll.insert(3, 200)
-dll.traverse()              # 10->20->200->30->40->100
+dll.traverse()              
 
 dll.delete(20)
 dll.traverse()
